@@ -28,6 +28,7 @@ applied on a site that never had the file.
 - [0.28.0 — Prerendering, page transitions, text wrapping, WebMCP return values](#0280-prerendering-page-transitions-text-wrapping-webmcp-return-values)
 - [0.30.0 — Version control follows the project](#0300-version-control-follows-the-project)
 - [0.33.0 — GitHub Actions lockfile](#0330-github-actions-lockfile)
+- [0.34.0 — WebP photos](#0340-webp-photos)
 
 ---
 
@@ -578,3 +579,17 @@ Manual edits for customized sites:
 After applying:
 - Install the version `verify-lockfile.yml` pins with `gh extension install github/gh-actions-lock --pin <version>`, then run `gh actions-lock`, then `gh actions-lock --verify`. It exits 0 and prints `Scanning <N> workflows`, with N the number of files in `.github/workflows/` other than `actions.lock`.
 - On the site's next pull request, the `Actions lockfile / Verify GitHub Actions lockfile` check passes.
+
+---
+
+### 0.34.0 — WebP photos
+
+Detect:
+
+```sh
+test -f AGENTS.md && grep -Fq 'Use WebP for new photos. Never generate AVIF variants.' AGENTS.md
+```
+
+Copy the photo policy from the scaffold’s `### Images` section into `AGENTS.md`. On customized sites, merge it into the existing image rules. Remove conflicting advice from any remaining `CLAUDE.md`. Keep `fallbackFormat="webp"` for WebP and existing AVIF inputs, including both formats in dynamic examples and helpers.
+
+Run `hakuto-review` on the site. Recommend WebP replacements for AVIF sources and remove AVIF from output formats. After building, `find dist -iname '*.avif'` should print nothing.

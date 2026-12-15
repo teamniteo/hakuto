@@ -17,7 +17,7 @@ trigger applies — don't work from memory, and grade from the file rather than 
 
 | File | Read when | Contents |
 | --- | --- | --- |
-| `references/checks-images.md` | Scope renders images, has `src/content/**` markdown, or touches `astro.config.mjs` | `<Picture>`/`<Image>` pipeline, `fallbackFormat`, right-sizing (`width`/`widths`/`sizes`, crops), markdown content images |
+| `references/checks-images.md` | Scope contains AVIF files, renders images, has `src/content/**` markdown, or touches `astro.config.mjs` | `<Picture>`/`<Image>` pipeline, `fallbackFormat`, right-sizing (`width`/`widths`/`sizes`, crops), markdown content images |
 | `references/checks-code.md` | Scope has `.astro`/`.ts`/`.tsx`/`.css`, `astro.config.mjs` or `package.json` | Tailwind v4 setup, Astro file types, shadcn props and unused components, fonts, Cloudflare adapter, trailing-slash links, accessibility, favicon source, code hygiene |
 | `references/checks-performance.md` | "Why is it slow", Layout/landing pages/always-included components, `src/index.css` | Critical render path and LCP (hero font, tracking scripts, `fetchpriority`), mobile paint cost (blur filters, animated paint) |
 | `references/checks-headers.md` | Scope includes `public/_headers` or `wrangler.toml`, or the user asks about headers/caching | Static-asset caching, security headers (CSP, Permissions-Policy, HSTS, X-Frame-Options, nosniff, Referrer-Policy), `/` vs `/*` scoping |
@@ -35,7 +35,7 @@ A whole-project review reads all four.
 - **Changed files** — "my changes", "recent changes", "what I edited" → `git diff --name-only
   HEAD` plus unstaged/untracked files from `git status --short`. Restrict checks to those
   files.
-- **Whole project (default)** — `src/**/*.{astro,ts,tsx,css}`, plus `astro.config.mjs`,
+- **Whole project (default)** — `src/**/*.{astro,ts,tsx,css}`, AVIF files under `src/` and `public/`, `astro.config.mjs`,
   `package.json`, `wrangler.toml`, `public/_headers` and any `tailwind.config.*`.
 
 ### 1. Read Project Context

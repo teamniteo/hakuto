@@ -243,6 +243,7 @@ so the title stays the page's only `<h1>`.
 
 ## Images and Performance
 
+- Use WebP for new cover photos.
 - **Covers** go through `<Picture>` with `formats={["webp"]}`, `fallbackFormat(img)` (a webp or
   avif source otherwise ships a PNG fallback several times its size) and a measured `width`.
 - **The LCP image is the only eager one.** The featured post's cover on `/blog/` and the
