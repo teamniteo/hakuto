@@ -1,7 +1,6 @@
 # Image Checks
 
-Read when the scope contains any `.astro` file that renders images, `src/content/**`
-markdown, or `astro.config.mjs`.
+Read when the scope contains AVIF files, image markup, `src/content/**` markdown or `astro.config.mjs`.
 
 This file is the canonical home of Hakuto's source-side image rules. `seo-audit` measures
 what the build emitted (file weight, pixel width vs slot) and defers to this file for the
@@ -11,6 +10,9 @@ nowhere else.
 ---
 
 ## Pipeline — `<Picture>` / `<Image>`
+
+- ⚠️ Warning — flag local `.avif` sources in scope, including unused files and files with uppercase extensions. Recommend exporting WebP from the original photo when available and updating references.
+- ⚠️ Warning — flag AVIF output in image calls or configuration, including mixed WebP and AVIF lists. Generate only WebP variants. A fallback helper that recognizes AVIF input is safe.
 
 For each `.astro` file:
 
@@ -38,7 +40,7 @@ cannot (a content-collection `featuredImage`, a `.map()` over a mixed array).
 - **⚠️ Warning (advisory)** — a `<Picture>` whose `src` is a content-collection image or
   otherwise dynamic, in a project whose collection contains any `.webp`/`.avif` asset, with a
   hardcoded or absent `fallbackFormat`. Recommend the computed form:
-  `fallbackFormat={img.format === "webp" ? "webp" : undefined}`.
+  `fallbackFormat={img.format === "webp" || img.format === "avif" ? "webp" : undefined}`.
 - **✅ Pass** — `.jpg`/`.jpeg`/`.gif`/`.svg` with no `fallbackFormat` (they fall back to
   themselves), and `.png` either way — omitted it falls back to PNG, set to `"webp"` it
   reuses the webp files and emits half as many.

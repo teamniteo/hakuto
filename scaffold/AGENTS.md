@@ -117,6 +117,8 @@ Invoke the `fonts` skill for any custom font. Fonts go through the Astro Fonts A
 
 ### Images
 
+Use WebP for new photos. Never generate AVIF variants. Export from the original photo when available.
+
 - Local raster images: `<Picture>` from `astro:assets` with `formats={['webp']}`, `width={W}` (the measured display width, not the file's size), `widths={[W, W * 2]}` and a measured `sizes` — `sizes` without `widths` emits no srcset at all.
 - A `.webp` / `.avif` source also needs `fallbackFormat="webp"`, or the `<img>` fallback is transcoded to a large PNG. Omit it on `.jpg`/`.jpeg`/`.gif`/`.svg`.
 - Pass `width` alone — adding a `height` that disagrees with the source ratio crops the file. Let CSS size the box (`w-full`); the `width` prop only sizes the file.

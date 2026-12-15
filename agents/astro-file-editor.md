@@ -31,7 +31,7 @@ Glob src/components/**/*.astro → existing structure and naming to match
 3. **shadcn/ui** (43 components in `src/components/ui/`) render in `.astro` without a client directive unless they need interactivity. Import from `@/components/ui/…`.
 4. **Styling.** Tailwind utilities that reference tokens from `src/index.css` (`bg-primary`, `text-muted-foreground`, `font-display`). No inline styles, no CSS modules, no hard-coded palette utilities (`bg-blue-500`) — the palette lives in the tokens so a re-palette touches one file.
 5. **Fonts** are wired through the Astro Fonts API by the `fonts` skill. Use the role utilities (`font-display`, `font-sans`, `font-mono`); never add `@import` or `@font-face`. If a needed font isn't configured, report back rather than wiring it yourself.
-6. **Images.** Local images: `<Picture>` from `astro:assets`, imported from `src/assets/`, with `formats={['webp']}`, `width={W}`, `widths={[W, W * 2]}` and `sizes` — all three, or no `srcset` is emitted. Omit `height` unless a crop is intended. A `.webp`/`.avif` source also needs `fallbackFormat="webp"`. External URLs (Unsplash placeholders) use plain `<img>` with `width`/`height` and `loading="lazy"` below the fold.
+6. **Images.** Use WebP for new photos and generate only WebP variants. Local images: `<Picture>` from `astro:assets`, imported from `src/assets/`, with `formats={['webp']}`, `width={W}`, `widths={[W, W * 2]}` and `sizes` — all three, or no `srcset` is emitted. Omit `height` unless a crop is intended. A `.webp`/`.avif` source also needs `fallbackFormat="webp"`. External URLs (Unsplash placeholders) use plain `<img>` with `width`/`height` and `loading="lazy"` below the fold.
 7. **Icons:** `lucide-react`.
 8. **Imports** use the `@/` alias for `src/`.
 9. **Props** are typed with `interface Props` and read from `Astro.props`.
@@ -81,10 +81,10 @@ const { title, description, tone = 'default' } = Astro.props;
 ```astro
 ---
 import { Picture } from 'astro:assets';
-import hero from '@/assets/hero.jpg';
+import hero from '@/assets/hero.webp';
 ---
 
-<Picture src={hero} formats={['webp']} width={1200} widths={[1200, 2400]}
+<Picture src={hero} formats={['webp']} fallbackFormat="webp" width={1200} widths={[1200, 2400]}
   sizes="(min-width: 1280px) 1200px, 100vw" alt="Team reviewing a dashboard" loading="eager" class="h-auto w-full" />
 ```
 
